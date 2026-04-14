@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerBridge | Job Portal & Interview Preparation</title>
+    <meta name="description" content="The ultimate platform for job seekers. Find jobs, prepare for interviews, master DSA, and learn company hiring processes.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/glass.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/components.css">
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i data-lucide="briefcase" class="logo-icon"></i>
+                <span>CareerBridge</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#jobs" class="nav-link" data-section="jobs">
+                    <i data-lucide="search"></i>
+                    <span>Job Portal</span>
+                </a>
+                <a href="#prep" class="nav-link" data-section="prep">
+                    <i data-lucide="book-open"></i>
+                    <span>Preparation</span>
+                </a>
+                <a href="#companies" class="nav-link" data-section="companies">
+                    <i data-lucide="building-2"></i>
+                    <span>Companies</span>
+                </a>
+                <a href="#dsa" class="nav-link" data-section="dsa">
+                    <i data-lucide="code-2"></i>
+                    <span>DSA Prep</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">JS</div>
+                    <div class="user-info">
+                        <span class="name">John Student</span>
+                        <span class="role">Free Plan</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <header class="top-nav glass">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search for jobs, topics, or companies...">
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Light/Dark Mode">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <button class="btn-icon"><i data-lucide="bell"></i></button>
+                    <button class="btn-primary">Post a Job</button>
+                </div>
+            </header>
+
+            <section id="main-content">
+                <!-- Dashboard Section (Default) -->
+                <div id="dashboard" class="section active">
+                    <div class="hero glass">
+                        <div class="hero-text">
+                            <h1>Master Your <span class="gradient-text">Career Journey</span></h1>
+                            <p>All-in-one platform for job searching and interview preparation. From Aptitude to DSA, we've got you covered.</p>
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">500+</span>
+                                    <span class="stat-label">Jobs Added</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">2,000+</span>
+                                    <span class="stat-label">DSA Problems</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">50+</span>
+                                    <span class="stat-label">Companies</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <!-- Placeholder for generated image -->
+                            <img src="assets/hero_Illustration.webp" alt="Career Growth" id="hero-img">
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="card glass">
+                            <h3>Trending Jobs</h3>
+                            <div id="trending-jobs-list"></div>
+                        </div>
+                        <div class="card glass">
+                            <h3>Continue Learning</h3>
+                            <div id="learning-progress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Portal Section -->
+                <div id="jobs" class="section">
+                    <div class="section-header">
+                        <h2>Job Portal</h2>
+                        <div class="filters">
+                            <select id="job-type">
+                                <option value="all">All Types</option>
+                                <option value="full-time">Full-time</option>
+                                <option value="internship">Internship</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="jobs-grid" id="jobs-container">
+                        <!-- Job cards injected here -->
+                    </div>
+                </div>
+
+                <!-- Preparation Section -->
+                <div id="prep" class="section">
+                    <div class="section-header">
+                        <h2>Interview Preparation</h2>
+                    </div>
+                    <div class="prep-tabs">
+                        <button class="tab-btn active" data-tab="aptitude">Aptitude</button>
+                        <button class="tab-btn" data-tab="dsa-notes">DSA Notes</button>
+                        <button class="tab-btn" data-tab="technical">Technical</button>
+                        <button class="tab-btn" data-tab="hr">HR Prep</button>
+                    </div>
+                    <div class="prep-content glass" id="prep-container">
+                        <!-- Content injected based on tab -->
+                    </div>
+                </div>
+
+                <!-- Companies Section -->
+                <div id="companies" class="section">
+                    <div class="section-header">
+                        <h2>Company Hiring Process</h2>
+                    </div>
+                    <div class="companies-grid" id="companies-container">
+                        <!-- Company cards injected here -->
+                    </div>
+                </div>
+
+                <!-- DSA Prep Section -->
+                <div id="dsa" class="section">
+                    <div class="section-header">
+                        <h2>Dedicated DSA Prep Sheet</h2>
+                        <div class="progress-bar-container">
+                            <div class="progress-info">
+                                <span>Completed: <span id="dsa-completed">0</span>/180</span>
+                                <span id="dsa-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dsa-topics" id="dsa-topics-container">
+                        <!-- Topic wise sheets injected here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/app.js" type="module"></script>
+</body>
+</html>
